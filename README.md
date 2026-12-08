@@ -19,7 +19,7 @@
 | **`chi-shrink-image.el`** | **軽量メモ画像ビューア & Orgリンクコピー** | 高解像度 JPG を極限まで軽量化して隣のウィンドウに常駐表示。元画像への Org リンクもワンキーでコピー。 |
 | **`chi-external-open.el`** | **PDF・画像の外部アプリ起動** | 閲覧中の PDF や画像（軽量メモモード中の元画像を含む）を外部ビューアや編集ソフトで即座に開き直す。 |
 | **`chi-multiline-prompt.el`** | **長いプロンプトの自動2段表示** | `completing-read` の長い質問文やパスを2段表示に整形し、入力行をスッキリ見やすくする。 |
-| **`chi-org-refile-copy-reverse.el`** | **リファイル先頭コピー＆逆順プロンプト表示** | 元の見出しを残したまま、リファイル先見出しの一番上（先頭）へコピー。逆順実行時のプロンプト表示も分かりやすくする。 |
+| **`chi-org-refile-copy-reverse.el`** | **Org-Refileのリバースコピー＆逆順プロンプト表示** | 元の見出しを残したまま、リファイル先見出しの一番上（先頭）へコピー。逆順実行時のプロンプト表示も分かりやすくする。 |
 
 ---
 
@@ -151,6 +151,15 @@ git clone https://github.com<your-username>/chi-koma.git ~/.emacs.d/lisp/chi-kom
 
 (with-eval-after-load 'pdf-view
   (define-key pdf-view-mode-map (kbd "E") #'chi/open-in-external))
+
+;; ----------------------------------------------------------------------------
+;; 4. Org-Refileのリバースコピー（chi-org-refile-copy-reverse）
+;; ----------------------------------------------------------------------------
+(require 'chi-org-refile-copy-reverse)
+;; プロンプト変更の範囲（'self-only: このコマンドのみ / 'all: 全リファイル / 'none: 変更なし）
+(setq chi/org-refile-prompt-style 'self-only)
+(with-eval-after-load 'org
+  (define-key org-mode-map (kbd "C-c M-w") #'chi/org-refile-copy-reverse))
 ```
 
 ---
