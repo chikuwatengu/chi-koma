@@ -152,6 +152,7 @@ git clone https://github.com<your-username>/chi-koma.git ~/.emacs.d/lisp/chi-kom
 (with-eval-after-load 'pdf-view
   (define-key pdf-view-mode-map (kbd "E") #'chi/open-in-external))
 
+
 ;; ----------------------------------------------------------------------------
 ;; 4. Org-Refileのリバースコピー（chi-org-refile-copy-reverse）
 ;; ----------------------------------------------------------------------------
