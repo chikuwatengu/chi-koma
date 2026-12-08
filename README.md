@@ -67,7 +67,7 @@ Emacs で数MB〜数十MBの高解像度 JPG をそのまま開くとメモリ�
 
 ---
 
-### 4. chi-org-refile-copy-reverse.el （Org-Refileのリバースコピー）
+### 4. `chi-org-refile-copy-reverse.el` （Org-Refileのリバースコピー）
 
 普段、わたしは`org-refile`を使う時にはいつも見出しがリファイル先ファイルの先頭に並ぶ`org-refile-reverse`を使っています。だいたいは`inbox.org`というファイルに追記したメモ書きなどを、そのまま別のファイルに移動するために使うことがほとんどで、コピーのほうはたまにしか使わないのですが、`org-refile`の標準コピー版 `org-refile-copy` には `reverse` が存在しないため作りました。また、標準の`org-refile`の挙動だと、リバースを実行中かどうかがプロンプトに表示されず、なんか分かりづらいので、リバースの時は`reverse`も追加した文字列を表示させて、一目で分かるようにしています。
 
