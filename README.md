@@ -74,7 +74,7 @@ Emacs で数MB〜数十MBの高解像度 JPG をそのまま開くとメモリ�
 git clone https://github.com<your-username>/chi-koma.git ~/.emacs.d/lisp/chi-koma
 ```
 
-`init.el`（または `init.org`）に `load-path` を追加し、使いたいコマンドだけを `require` して好みのキーバインドを設定してください。
+`init.el`に `load-path` を追加し、使いたいコマンドだけを `require` して好みのキーバインドを設定してください。
 
 ```elisp
 (add-to-list 'load-path "~/.emacs.d/lisp/chi-koma")
