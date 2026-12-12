@@ -20,6 +20,7 @@
 | **`chi-external-open.el`** | **PDF・画像の外部アプリ起動** | 閲覧中の PDF や画像（軽量メモモード中の元画像を含む）を外部ビューアや編集ソフトで即座に開き直す。 |
 | **`chi-multiline-prompt.el`** | **長いプロンプトの自動2段表示** | `completing-read` の長い質問文やパスを2段表示に整形し、入力行をスッキリ見やすくする。 |
 | **`chi-org-refile-copy-reverse.el`** | **Org-Refileのリバースコピー＆逆順プロンプト表示** | 元の見出しを残したまま、リファイル先見出しの一番上（先頭）へコピー。逆順実行時のプロンプト表示も分かりやすくする。 |
+| **`chi-kill-ring-mode.el`** | **独立型・並び替え＆ピン留め対応クリップボード** | 純正 `kill-ring` と干渉しない第2のクリップボード。`dired` 風の複数選択並び替え、流れていかないピン留め、直接編集、期間ローテーション保存に対応。 |
 
 ---
 
@@ -99,6 +100,36 @@ Emacs で数MB〜数十MBの高解像度 JPG をそのまま開くとメモリ�
 > プロンプトに `ﾁｲ(・∀・)ｺﾏ!! : Reverse copy ...` が入ると1行が長くなりやすいため、同じちいこまシリーズの **`chi-multiline-prompt.el`（長いプロンプトの2段表示）を一緒に入れることをおすすめ**します。  
 > （※そうすると、たとえ `'none` を選んでいても入力行に結局ちいこまが現れることになりますが、そこはご愛嬌ということで…！）
 
+### 5. `chi-kill-ring-mode.el`（独立型・並び替え＆ピン留め対応クリップボード）
+
+Emacs 純正の `kill-ring` は普段の編集作業でどんどん押し出されて消えていきますし、`browse-kill-ring` などを使っても「よく使う項目を上に並び替える」「絶対に消えないように固定する」といった管理がなかなかできません。  
+そこで、純正の `kill-ring` を無理やり書き換えるのではなく、**「純正の挙動はそのまま尊重しつつ、裏側で安全にストック＆自由自在に整理できる第2のクリップボード」**として作りました。
+
+さらに、ただ履歴を溜めるだけでなく、`dired` のように `m` で複数マークしてまとめて上下に並び替えたり、`C-u` を押した瞬間に画面上の `ﾁｲ(・∀・)ｺﾏ!!` ステータスバーがリアルタイムに変身したりと、使っていて気持ちいい操作感にこだわっています。
+
+#### 具体的な挙動
+* **コマンド**：
+  * `chi-kill-ring-yank`：ミニバッファ補完（Vertico / Corfu / Migemo 等）からピン留め項目（`📌`）と通常履歴を絞り込んで即座にヤンク
+  * `chi-kill-ring-browse`：`ﾁｲ(・∀・)ｺﾏ!!` が見守る専用管理ブラウザを開く
+* **専用ブラウザ（`chi-kill-ring-browse`）の主な操作**：
+  * `n` / `p`：次 / 前の項目へ移動
+  * `m` / `d` / `u` / `U` / `x`：選択マーク (`*`)・削除マーク (`D`)・解除・一括削除実行（`dired` と同じ感覚で操作できます）
+  * `M-n` / `M-p` / `t`：項目（`*` 選択時はまとめて）を上下移動・先頭へジャンプ
+  * `P` / `TAB`：流れていかない**ピン留め（📌）**のオン／オフ切り替え・折りたたまれたピン留め（`▼ more...`）の展開
+  * `R` / `C-u R`：通常履歴の並び順を逆転（`C-u` 付きならピン留めリストも含めて逆転）
+  * `e` / `C-u e`：テキストの直接編集モード（`e` は元の履歴を残して**複製保存**、`C-u e` は元の位置で**上書き更新**。編集画面では `C-c C-c` で保存 / `C-c C-k` で中止）
+  * `RET` / `C-u RET`：貼り付け（`*` 選択時は**改行連結**、`C-u` 付きなら**区切りなし連結**で一括貼付）
+  * `g` / `q`：一覧の最新状態への更新 / ブラウザを閉じて元のバッファへ戻る
+* **選べる永続化＆期間ローテーション保存**：
+  * デフォルト（`chi-kill-ring-persistence` が `nil`）ではファイルを一切作らないクリーンな設計です。
+  * `'savehist`（`savehist` 変数に相乗り）、`'file`（専用 `.eld` ファイルに保存）、`'both`（両方）から選べ、専用ファイルは `chi-kill-ring-history_2026-12-01_2026-12-31.eld` のように期間がファイル名に入るため、古くなったファイルの断捨離も簡単です。
+  * 上限（デフォルト60件）を超えた履歴を捨てずにアーカイブファイルへ逃がす「2階層ストレージ（`chi-kill-ring-archive-threshold`）」にも対応しています。
+
+> **⚠️ 仕様上のちょっとした言い訳（Known Quirks & Experimental Features）**  
+> * **初期キーバインドは未設定です**：既存の `M-y` や他パッケージと干渉しないよう、パッケージ本体ではキーを割り当てていません。設定例のコメントアウトを外して好みのキーにバインドしてください。  
+> * **`chi-kill-ring-sticky-help`（操作ガイドの上部固定）**：Emacs の `header-line-format` が「1行のみ（折り返し不可）」という硬派な仕様のため、`t` にするとウィンドウ幅によっては操作ガイドの右端が見切れます。見切れたときは **Emacs の横幅をグッと広げて眺める** か、デフォルトの `nil`（バッファ内で綺麗に折り返し表示）のままお使いください。すみません……。  
+> * **`chi-kill-ring-sticky-pinned`（ピン留め上部ペイン固定）**：実験的機能（デフォルト `nil`）です。`t` にすると画面を上下2ペインに分割してピン留めを常に上部に固定できますが、ウィンドウ構成によっては `q` で閉じたあとも画面分割が残ることがあります。その場合は `C-x 1` 等で優しく元に戻してあげてください。
+
 ---
 ## 🚀 インストールと設定例
 
@@ -161,6 +192,37 @@ git clone https://github.com<your-username>/chi-koma.git ~/.emacs.d/lisp/chi-kom
 (setq chi/org-refile-prompt-style 'self-only)
 (with-eval-after-load 'org
   (define-key org-mode-map (kbd "C-c M-w") #'chi/org-refile-copy-reverse))
+
+
+;; ----------------------------------------------------------------------------
+;; 5. 独立型・並び替え＆ピン留め対応クリップボード（chi-kill-ring-mode）
+;; ----------------------------------------------------------------------------
+(require 'chi-kill-ring-mode)
+
+;; 基本設定（デフォルト値）
+(setq chi-kill-ring-max 60)                        ; 通常履歴のオンメモリ最大件数
+(setq chi-kill-ring-archive-threshold nil)         ; 超過分のアーカイブ退避しきい値（nil=無効, 60等で有効）
+(setq chi-kill-ring-pinned-max 30)                 ; ピン留めの最大件数
+(setq chi-kill-ring-pinned-archive-threshold nil)  ; ピン留めのアーカイブ退避しきい値
+(setq chi-kill-ring-pinned-display-limit 5)        ; ピン留めの初期表示件数（TABで全件展開）
+
+;; 同期・永続化オプション
+(setq chi-kill-ring-sync-from-kill-ring t)         ; Emacs標準のコピー履歴を自動取り込み
+(setq chi-kill-ring-sync-append-to-bottom nil)     ; nil=最新を一番上に追加 / t=一番下に追加
+(setq chi-kill-ring-persistence nil)               ; nil / 'savehist / 'file / 'both
+(setq chi-kill-ring-directory user-emacs-directory)
+(setq chi-kill-ring-file-rotation 'monthly)        ; 'none / 'weekly / 'monthly / 日数(整数)
+
+;; スクロール時の固定表示（t / nil）
+(setq chi-kill-ring-sticky-header t)               ; ステータスバー「ﾁｲ(・∀・)ｺﾏ!!」を上部に固定
+(setq chi-kill-ring-sticky-help nil)               ; [実験的機能] 操作ガイド行を上部に固定
+(setq chi-kill-ring-sticky-pinned nil)             ; [実験的機能] ピン留め項目を上部ペインに分割固定
+
+;; キーバインド例（既存キーと干渉しないようデフォルトでは未設定にしています）
+;; (global-set-key (kbd "M-y") #'chi-kill-ring-yank)
+;; (global-set-key (kbd "C-c y") #'chi-kill-ring-browse)
+
+(chi-kill-ring-mode 1)
 ```
 
 ---
