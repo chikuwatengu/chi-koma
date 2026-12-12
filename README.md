@@ -200,27 +200,27 @@ git clone https://github.com<your-username>/chi-koma.git ~/.emacs.d/lisp/chi-kom
 (require 'chi-kill-ring-mode)
 
 ;; 基本設定（デフォルト値）
-(setq chi-kill-ring-max 60)                        ; 通常履歴のオンメモリ最大件数
-(setq chi-kill-ring-archive-threshold nil)         ; 超過分のアーカイブ退避しきい値（nil=無効, 60等で有効）
-(setq chi-kill-ring-pinned-max 30)                 ; ピン留めの最大件数
-(setq chi-kill-ring-pinned-archive-threshold nil)  ; ピン留めのアーカイブ退避しきい値
-(setq chi-kill-ring-pinned-display-limit 5)        ; ピン留めの初期表示件数（TABで全件展開）
+(setq chi/kill-ring-max 60)                        ; 通常履歴のオンメモリ最大件数
+(setq chi/kill-ring-archive-threshold nil)         ; 超過分のアーカイブ退避しきい値（nil=無効, 60等で有効）
+(setq chi/kill-ring-pinned-max 30)                 ; ピン留めの最大件数
+(setq chi/kill-ring-pinned-archive-threshold nil)  ; ピン留めのアーカイブ退避しきい値
+(setq chi/kill-ring-pinned-display-limit 5)        ; ピン留めの初期表示件数（TABで全件展開）
 
 ;; 同期・永続化オプション
-(setq chi-kill-ring-sync-from-kill-ring t)         ; Emacs標準のコピー履歴を自動取り込み
-(setq chi-kill-ring-sync-append-to-bottom nil)     ; nil=最新を一番上に追加 / t=一番下に追加
-(setq chi-kill-ring-persistence nil)               ; nil / 'savehist / 'file / 'both
-(setq chi-kill-ring-directory user-emacs-directory)
-(setq chi-kill-ring-file-rotation 'monthly)        ; 'none / 'weekly / 'monthly / 日数(整数)
+(setq chi/kill-ring-sync-from-kill-ring t)         ; Emacs標準のコピー履歴を自動取り込み
+(setq chi/kill-ring-sync-append-to-bottom nil)     ; nil=最新を一番上に追加 / t=一番下に追加
+(setq chi/kill-ring-persistence nil)               ; nil / 'savehist / 'file / 'both
+(setq chi/kill-ring-directory user-emacs-directory)
+(setq chi/kill-ring-file-rotation 'monthly)        ; 'none / 'weekly / 'monthly / 日数(整数)
 
 ;; スクロール時の固定表示（t / nil）
-(setq chi-kill-ring-sticky-header t)               ; ステータスバー「ﾁｲ(・∀・)ｺﾏ!!」を上部に固定
-(setq chi-kill-ring-sticky-help nil)               ; [実験的機能] 操作ガイド行を上部に固定
-(setq chi-kill-ring-sticky-pinned nil)             ; [実験的機能] ピン留め項目を上部ペインに分割固定
+(setq chi/kill-ring-sticky-header t)               ; ステータスバー「ﾁｲ(・∀・)ｺﾏ!!」を上部に固定
+(setq chi/kill-ring-sticky-help nil)               ; [実験的機能] 操作ガイド行を上部に固定
+(setq chi/kill-ring-sticky-pinned nil)             ; [実験的機能] ピン留め項目を上部ペインに分割固定
 
 ;; キーバインド例（既存キーと干渉しないようデフォルトでは未設定にしています）
-;; (global-set-key (kbd "M-y") #'chi-kill-ring-yank)
-;; (global-set-key (kbd "C-c y") #'chi-kill-ring-browse)
+;; (global-set-key (kbd "M-y") #'chi/kill-ring-yank)
+;; (global-set-key (kbd "C-c y") #'chi/kill-ring-browse)
 
 (chi-kill-ring-mode 1)
 ```
