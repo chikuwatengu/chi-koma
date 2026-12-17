@@ -1,7 +1,7 @@
 ;;; chi-shrink-image.el --- 軽量メモ画像ビューア & Orgリンクコピー -*- lexical-binding: t; -*-
 
 ;; Author: chi
-;; Version: 0.1.0
+;; Version: 0.1.2-alpha
 ;; Keywords: multimedia, convenience, org
 ;; Package-Requires: ((emacs "27.1"))
 
@@ -15,6 +15,17 @@
 (defgroup chi/shrink-image nil
   "軽量メモ画像ビューアと Org リンクコピーの設定。"
   :group 'multimedia)
+
+;; バージョン設定
+(defconst chi/shrink-image-version "0.1.2-alpha"
+  "Current version of `chi-shrink-image'.")
+
+;;;###autoload
+(defun chi/shrink-image-version ()
+  "Display the current version of `chi-shrink-image'."
+  (interactive)
+  (message "ﾁｲ(・∀・)ｺﾏ!! : chi-shrink-image v%s" chi/shrink-image-version))
+
 
 (defcustom chi/shrink-image-default-width 250
   "メモ画像を軽量化する際のデフォルトの幅（px）。
