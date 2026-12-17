@@ -59,7 +59,7 @@ git clone https://github.com/chikuwatengu/chi-koma ~/.emacs.d/user-lisp/chi-koma
   (define-key dired-mode-map (kbd "c") #'chi/dired-open-shrunk-image))
 ```
 
-chi-image-keshigomu
+### chi-image-keshigomu
 
 画像の一部を矩形で塗りつぶし（元画像書き換え）（chi-image-keshigomu.el / v0.1.0-alpha）
 chi-external-open で外部のお絵かきソフトを立ち上げてメモ済みの部分を塗りつぶすのも便利ですが、「手書きメモの書き写しが終わった箇所を少しだけ白く塗りつぶしたいだけなのに、外部ソフトが起動するのを待つのがめんどくさい…」ということがよくありました。
@@ -140,7 +140,7 @@ Emacs 純正の kill-ring と干渉しない第2のクリップボードです�
 (global-set-key (kbd "M-y") #'chi/kill-ring-yank)
 (global-set-key (kbd "C-c y") #'chi/kill-ring-browse)
 (chi-kill-ring-mode 1)
-``
+```
 
 ## 📄 ライセンス / License
 
