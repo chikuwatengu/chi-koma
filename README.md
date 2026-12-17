@@ -1,6 +1,6 @@
 # 🐾 ちいこまシリーズ
 
-![NEW](https://shields.io/badge/NEW!!-yellow) ### **🔔🆕 「ちいこま・画像ぬりつぶし」が新たな仲間に加わりました！ ﾁｲ(・∀・)ｺﾏ!!**
+![NEW](https://shields.io/badge/NEW!!-yellow) ### **🔔 「ちいこま・画像ぬりつぶし」が新たな仲間に加わりました！ ﾁｲ(・∀・)ｺﾏ!! 📣**
 
 「ちいさくてかわいいコマンド」をあなたの手元に。 / Tiny & Cute Commands for Emacs!
 ﾁｲ(・∀・)ｺﾏ!!
