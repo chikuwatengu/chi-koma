@@ -4,7 +4,7 @@
 ﾁｲ(・∀・)ｺﾏ!! : ちいさくてかわいい Emacs コマンド集
 ```
 
-![NEW](https://shields.io/badge/NEW!!-orange) ### **🔔 「ちいこま消しゴム」が新たな仲間に加わりました！ ﾁｲ(・∀・)ｺﾏ!! 📣**
+![NEW](https://shields.io/badge/NEW!!-orange) ### **🔔 「ちいこま消しゴム 」が新たな仲間に加わりました！ ﾁｲ(・∀・)ｺﾏ!! 📣**
 
 「ちいさくてかわいいコマンド」をあなたの手元に。 / Tiny & Cute Commands for Emacs!
 ﾁｲ(・∀・)ｺﾏ!!
@@ -82,14 +82,11 @@ Emacs で数MB〜数十MBの高解像度 JPG をそのまま開くとメモリ�
 ```
 
 ### chi-image-keshigomu
-Emacsの `image-mode` のバッファ上で、GUI感覚のマウス操作で画像の一部を塗り潰せるツールです。
+Emacsの `image-mode` のバッファ上で、マウスによるGUI操作で画像の一部を塗り潰せるツールです。
 
-#### 具体的な挙動
-画像の一部を矩形で塗りつぶし（元画像書き換え）（chi-image-keshigomu.el / v0.1.0-alpha）
-chi-external-open で外部のお絵かきソフトを立ち上げてメモ済みの部分を塗りつぶすのも便利ですが、「手書きメモの書き写しが終わった箇所を少しだけ白く塗りつぶしたいだけなのに、外部ソフトが起動するのを待つのがめんどくさい…」ということがよくありました。
-そこで、Emacs の画面上から一歩も出ずに、マウスでサッと囲んでその場で元画像を塗りつぶせるコマンドを作りました。
 * 依存ツール：ImageMagick（magick または convert + identify 推奨）または libvips（vips + vipsheader）
 * 対応フォーマット：JPG / PNG / WebP / GIF / BMP（通常の image-mode でも chi-shrink-image の軽量メモモードでも両方動作します）
+#### 具体的な挙動
 * 主なコマンド：
 	* chi/image-keshigomu：表示中の画像の上でドラッグまたは2点クリックで範囲を指定し、元画像を直接塗りつぶす
 		* 引数なし：デフォルト色（白 "255 255 255"）で塗りつぶし
