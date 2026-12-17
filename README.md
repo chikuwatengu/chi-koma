@@ -14,7 +14,7 @@
 | ファイル名 | Version | 概要 | 主な用途 |
 | :--- | :--- | :--- | :--- |
 | **[chi-shrink-image](#chi-shrink-image)** | `v0.1.2-alpha` | **軽量メモ画像ビューア & Orgリンクコピー** | 高解像度 JPG を極限まで軽量化して隣のウィンドウに常駐表示。元画像への Org リンクもワンキーでコピー。 |
-| **[chi-nuritsubushi-image](#chi-nuritsubushi-image)** | v0.1.0-alpha | **画像の一部を矩形で塗りつぶし（元画像書き換え）** | Emacs 上でドラッグまたは2点クリックで範囲を選び、外部ソフトを開かずにその場でメモ済みの箇所を白く塗りつぶして消す。 |
+| **[chi-image-keshigomu](#chi-image-keshigomu)** | v0.1.0-alpha | **画像の一部を矩形で塗りつぶし（元画像書き換え）** | Emacs 上でドラッグまたは2点クリックで範囲を選び、外部ソフトを開かずにその場でメモ済みの箇所を白く塗りつぶして消す。 |
 | **[chi-external-open](#chi-external-open)**  | `v0.1.0-alpha` | **PDF・画像の外部アプリ起動** | 閲覧中の PDF や画像（軽量メモモード中の元画像を含む）を外部ビューアや編集ソフトで即座に開き直す。 |
 | **[chi-multiline-prompt](#chi-multiline-prompt)** | `v1.1.0` | **長いプロンプトの自動2段表示** | `completing-read` の長い質問文やパスを2段表示に整形し、入力行をスッキリ見やすくする。 |
 | **[chi-org-refile-copy-reverse](#chi-org-refile-copy-reverse)** | `v0.5.0` | **Org-Refileのリバースコピー＆逆順プロンプト表示** | 元の見出しを残したまま、リファイル先見出しの一番上（先頭）へコピー。逆順実行時のプロンプト表示も分かりやすくする。 |
@@ -59,18 +59,18 @@ git clone https://github.com/chikuwatengu/chi-koma ~/.emacs.d/user-lisp/chi-koma
   (define-key dired-mode-map (kbd "c") #'chi/dired-open-shrunk-image))
 ```
 
-chi-nuritsubushi-image
+chi-image-keshigomu
 
-画像の一部を矩形で塗りつぶし（元画像書き換え）（chi-nuritsubushi-image.el / v0.1.0-alpha）
+画像の一部を矩形で塗りつぶし（元画像書き換え）（chi-image-keshigomu.el / v0.1.0-alpha）
 chi-external-open で外部のお絵かきソフトを立ち上げてメモ済みの部分を塗りつぶすのも便利ですが、「手書きメモの書き写しが終わった箇所を少しだけ白く塗りつぶしたいだけなのに、外部ソフトが起動するのを待つのがめんどくさい…」ということがよくありました。
 そこで、Emacs の画面上から一歩も出ずに、マウスでサッと囲んでその場で元画像を塗りつぶせるコマンドを作りました。
 * 依存ツール：ImageMagick（magick または convert + identify 推奨）または libvips（vips + vipsheader）
 * 対応フォーマット：JPG / PNG / WebP / GIF / BMP（通常の image-mode でも chi-shrink-image の軽量メモモードでも両方動作します）
 * 主なコマンド：
-	* chi/nuritsubushi-image：表示中の画像の上でドラッグまたは2点クリックで範囲を指定し、元画像を直接塗りつぶす
+	* chi/image-keshigomu：表示中の画像の上でドラッグまたは2点クリックで範囲を指定し、元画像を直接塗りつぶす
 		* 引数なし：デフォルト色（白 "255 255 255"）で塗りつぶし
 		* C-u 付き：塗りつぶし色（R G B のスペース区切り）をミニバッファで指定して塗りつぶし
-	* chi/nuritsubushi-image-version：現在のバージョンを表示
+	* chi/image-keshigomu-version：現在のバージョンを表示
 * 安心の仕上がりプレビュー＆自動バックアップ：
 	* 塗りつぶし確定前に実際の仕上がりプレビューが画面に表示され、(y:決定 / n:やり直し / c:ｷｬﾝｾﾙ) の 1 キー（Enter 不要）で即座に判断できます。
 	* 実行ごとに <元ファイル名>.chi-bak-<YYYYMMDD-HHMMSS>-<2桁連番>.<拡張子> 形式でバックアップを自動作成し、画像バッファを閉じるときに「バックアップを削除しますか？」と確認してくれます。
@@ -78,11 +78,11 @@ chi-external-open で外部のお絵かきソフトを立ち上げてメモ済�
 #### 設定例
 
 ```elisp
-(require 'chi-nuritsubushi-image)
-(setq chi/nuritsubushi-image-rgb "255 255 255") ; デフォルト塗りつぶし色 (R G B)
+(require 'chi-image-keshigomu)
+(setq chi/image-keshigomu-rgb "255 255 255") ; デフォルト塗りつぶし色 (R G B)
 
 (with-eval-after-load 'image-mode
-  (define-key image-mode-map (kbd "n") #'chi/nuritsubushi-image))
+  (define-key image-mode-map (kbd "n") #'chi/image-keshigomu))
 ```
 
 ### chi-external-open
